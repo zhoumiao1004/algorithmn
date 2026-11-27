@@ -60,11 +60,11 @@ func levelOrder(root *TreeNode) [][]int {
 	q := []*TreeNode{root}
 	for len(q) > 0 {
 		sz := len(q)
-		var tmp []int
+		tmp := make([]int, sz)
 		for i := 0; i < sz; i++ {
 			node := q[0]
 			q = q[1:]
-			tmp = append(tmp, node.Val)
+			tmp[i] = node.Val
 			if node.Left != nil {
 				q = append(q, node.Left)
 			}

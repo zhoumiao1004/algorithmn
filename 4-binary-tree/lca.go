@@ -15,10 +15,7 @@ type TreeNode struct {
 // 给定一个二叉树, 找到该树中两个指定节点的最近公共祖先。
 // 思路：后序。明确函数定义：返回以 root 为根的二叉树中，p和q的最近公共祖先
 func lowestCommonAncestor(root, p, q *TreeNode) *TreeNode {
-	if root == nil {
-		return nil
-	}
-	if root == p || root == q {
+	if root == nil || root == p || root == q {
 		return root // 找到就向上返回
 	}
 	left := lowestCommonAncestor(root.Left, p, q)   // 左
@@ -26,8 +23,7 @@ func lowestCommonAncestor(root, p, q *TreeNode) *TreeNode {
 	// 后序位置，根据左右子树的结果，计算以 root 为根的二叉树中，p和q的最近公共祖先
 	if left != nil && right != nil {
 		return root
-	}
-	if left == nil {
+	} else if left == nil {
 		return right
 	}
 	return left
@@ -52,8 +48,7 @@ func lowestCommonAncestor2(root, p, q *TreeNode) *TreeNode {
 		if left != nil && right != nil {
 			lca = root
 			return root
-		}
-		if left == nil {
+		} else if left == nil {
 			return right
 		}
 		return left
@@ -69,14 +64,11 @@ func lowestCommonAncestor2(root, p, q *TreeNode) *TreeNode {
 // 解释: 节点 2 和节点 8 的最近公共祖先是 6。
 // 思路：后序。明确函数定义：返回以 root 为根的bst中，p和q的最近公共祖先
 func lowestCommonAncestorBST(root, p, q *TreeNode) *TreeNode {
-	if root == nil {
-		return root
-	}
-	if root == p || root == q {
+	if root == nil || root == p || root == q {
 		return root // 找到就向上返回
 	}
 	if root.Val > p.Val && root.Val > q.Val {
-		return lowestCommonAncestorBST(root.Left, q, p)
+		return lowestCommonAncestorBST(root.Left, p, q)
 	} else if root.Val < p.Val && root.Val < q.Val {
 		return lowestCommonAncestorBST(root.Right, p, q)
 	}
@@ -128,10 +120,7 @@ func subtreeWithAllDeepest(root *TreeNode) *TreeNode {
 // 解释：最小的值是 2 ，第二小的值是 5 。
 // 思路：分解问题。根是最小的节点，第二小的节点可能在左子树也可能在右子树中。明确函数定义：返回以 root 为根的第二小的节点值，没有的话返回-1
 func findSecondMinimumValue(root *TreeNode) int {
-	if root == nil {
-		return -1
-	}
-	if root.Left == nil || root.Right == nil {
+	if root == nil || root.Left == nil || root.Right == nil {
 		return -1 // 叶子节点也没有第二小的节点, 用&&也可以，题目说明了左右子树要么同时为空，要么同时不为空
 	}
 	left, right := root.Left.Val, root.Right.Val

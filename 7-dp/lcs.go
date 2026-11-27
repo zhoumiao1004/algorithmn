@@ -83,6 +83,7 @@ func longestCommonSubsequence3(text1, text2 string) int {
 }
 
 // 1035.不相交的线
+// https://leetcode.cn/problems/uncrossed-lines/description/
 // 在两条独立的水平线上按给定的顺序写下 nums1 和 nums2 中的整数。
 // 现在，可以绘制一些连接两个数字 nums1[i] 和 nums2[j] 的直线，这些直线需要同时满足：
 // nums1[i] == nums2[j]
@@ -117,7 +118,39 @@ func maxUncrossedLines(nums1 []int, nums2 []int) int {
 // 每步 可以删除任意一个字符串中的一个字符。
 // 输入: word1 = "sea", word2 = "eat" 输出: 2
 // 解释: 第一步将 "sea" 变为 "ea" ，第二步将 "eat "变为 "ea"
-func minDistance(word1 string, word2 string) int {
+func minDistanceDelete(word1 string, word2 string) int {
+	m, n := len(word1), len(word2)
+	memo := make([][]int, m)
+	for i := 0; i < m; i++ {
+		memo[i] = make([]int, n)
+		for j := 0; j < n; j++ {
+			memo[i][j] = -1
+		}
+	}
+
+	var dp func(i, j int) int
+
+	dp = func(i, j int) int {
+		if i < 0 {
+			return j + 1
+		} else if j < 0 {
+			return i + 1
+		}
+		if memo[i][j] != -1 {
+			return memo[i][j]
+		}
+		if word1[i] == word2[j] {
+			memo[i][j] = dp(i-1, j-1)
+		} else {
+			memo[i][j] = min(dp(i-1, j), dp(i, j-1)) + 1
+		}
+		return memo[i][j]
+	}
+
+	return dp(m-1, n-1)
+}
+
+func minDistanceDelete2(word1 string, word2 string) int {
 	m, n := len(word1), len(word2)
 	dp := make([][]int, m+1) // dp[i][j]含义：下标为i-1的word1和下标为j-1的word2需要删除的最小次数
 	for i := 0; i <= m; i++ {
@@ -140,7 +173,7 @@ func minDistance(word1 string, word2 string) int {
 }
 
 // 思路2: lcs
-func minDistance1(word1 string, word2 string) int {
+func minDistanceDelete3(word1 string, word2 string) int {
 	m, n := len(word1), len(word2)
 	dp := make([][]int, m+1)
 	for i := 0; i <= m; i++ {

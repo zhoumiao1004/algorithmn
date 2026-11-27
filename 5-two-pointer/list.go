@@ -219,14 +219,11 @@ func findDuplicate(nums []int) int {
 		fast = nums[nums[fast]]
 		slow = nums[slow]
 		if fast == slow {
-			break
-		}
-	}
-	cur := 0
-	for cur != slow {
-		cur = nums[cur]
-		slow = nums[slow]
-		if cur == slow {
+			cur := 0
+			for cur != slow {
+				cur = nums[cur]
+				slow = nums[slow]
+			}
 			return cur
 		}
 	}

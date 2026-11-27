@@ -41,6 +41,7 @@ func binaryTreePaths(root *TreeNode) []string {
 }
 
 // 129. 求根节点到叶节点数字之和
+// https://leetcode.cn/problems/sum-root-to-leaf-numbers/description/
 // 给你一个二叉树的根节点 root ，树中每个节点都存放有一个 0 到 9 之间的数字。
 // 每条从根节点到叶节点的路径都代表一个数字：
 // 例如，从根节点到叶节点的路径 1 -> 2 -> 3 表示数字 123 。
@@ -105,56 +106,17 @@ func sumNumbers2(root *TreeNode) int {
 // 输出：[1,3,4]
 // 思路1: 遍历
 func rightSideView(root *TreeNode) []int {
-	maxDepth := math.MinInt
 	var res []int
-	var traverse func(node *TreeNode, depth int)
-
-	traverse = func(node *TreeNode, depth int) {
-		if node == nil {
-			return
-		}
-		if depth > maxDepth {
-			res = append(res, node.Val)
-			maxDepth = depth
-		}
-		traverse(node.Right, depth+1) // 右
-		traverse(node.Left, depth+1)  // 左
-	}
-	traverse(root, 0)
-	return res
-}
-
-func rightSideView0(root *TreeNode) []int {
-	var res []int
-	var traverse func(root *TreeNode, depth int)
-	traverse = func(root *TreeNode, depth int) {
-		if root == nil {
-			return
-		}
-		if depth == len(res) {
-			res = append(res, root.Val)
-		}
-		traverse(root.Right, depth+1)
-		traverse(root.Left, depth+1)
-	}
-
-	traverse(root, 0)
-	return res
-}
-
-func rightSideView1(root *TreeNode) []int {
-	var res []int
-	maxDepth := math.MinInt
 	depth := 0
 	var traverse func(root *TreeNode)
+
 	traverse = func(root *TreeNode) {
 		if root == nil {
 			return
 		}
 		depth++
-		if depth > maxDepth {
+		if depth > len(res) {
 			res = append(res, root.Val)
-			maxDepth = depth
 		}
 		traverse(root.Right)
 		traverse(root.Left)
@@ -190,6 +152,7 @@ func rightSideView2(root *TreeNode) []int {
 }
 
 // 988. 从叶结点开始的最小字符串
+// https://leetcode.cn/problems/smallest-string-starting-from-leaf/description/
 // 给定一颗根结点为 root 的二叉树，树中的每一个结点都有一个 [0, 25] 范围内的值，分别代表字母 'a' 到 'z'。
 // 返回 按字典序最小 的字符串，该字符串从这棵树的一个叶结点开始，到根结点结束。
 // 输入：root = [0,1,2,3,4,3,4]
@@ -230,6 +193,29 @@ func smallestFromLeaf(root *TreeNode) string {
 	return res
 }
 
+func smallestFromLeaf2(root *TreeNode) string {
+	var res, s string
+	var traverse func(root *TreeNode)
+
+	traverse = func(root *TreeNode) {
+		if root == nil {
+			return
+		}
+		s = string(root.Val+'a') + s
+		if root.Left == nil && root.Right == nil {
+			if res == "" || s < res {
+				res = s
+			}
+		}
+		traverse(root.Left)
+		traverse(root.Right)
+		s = s[1:]
+	}
+
+	traverse(root)
+	return res
+}
+
 // 1022. 从根到叶的二进制数之和
 // https://leetcode.cn/problems/sum-of-root-to-leaf-binary-numbers/description/
 // 给出一棵二叉树，其上每个结点的值都是 0 或 1 。每一条从根到叶的路径都代表一个从最高有效位开始的二进制数。
@@ -240,32 +226,6 @@ func smallestFromLeaf(root *TreeNode) string {
 // 输出：22
 // 解释：(100) + (101) + (110) + (111) = 4 + 5 + 6 + 7 = 22
 func sumRootToLeaf(root *TreeNode) int {
-	var path []int
-	res := 0
-	var traverse func(node *TreeNode)
-
-	traverse = func(node *TreeNode) {
-		if node == nil {
-			return
-		}
-		path = append(path, node.Val)
-		if node.Left == nil && node.Right == nil {
-			s := 0
-			for _, val := range path {
-				s = 2*s + val
-			}
-			res += s
-		}
-		traverse(node.Left)
-		traverse(node.Right)
-		path = path[:len(path)-1]
-	}
-
-	traverse(root)
-	return res
-}
-
-func sumRootToLeaf2(root *TreeNode) int {
 	res := 0
 	s := 0
 	var traverse func(root *TreeNode)
@@ -743,44 +703,20 @@ func findBottomLeftValue3(root *TreeNode) int {
 // 输出：[1,10,11,12,13,2,3,4,5,6,7,8,9]
 func lexicalOrder(n int) []int {
 	var res []int
-	var traverse func(root, n int)
+	var traverse func(root int)
 
-	traverse = func(root, n int) {
+	traverse = func(root int) {
 		if root > n {
 			return
 		}
 		res = append(res, root)
-		for child := root * 10; child < root*10+10; child++ {
-			if child > n {
-				return
-			}
-			traverse(child, n)
+		for c := root * 10; c <= root*10+9; c++ {
+			traverse(c)
 		}
 	}
 
 	for i := 1; i <= 9; i++ {
-		traverse(i, n)
-	}
-	return res
-}
-
-func lexicalOrder2(n int) []int {
-	var res []int
-	var traverse func(i, n, s int)
-
-	traverse = func(i, n, s int) {
-		s = 10*s + i
-		if s > n {
-			return
-		}
-		res = append(res, s)
-		for i := 0; i <= 9; i++ {
-			traverse(i, n, s)
-		}
-	}
-
-	for i := 1; i <= 9; i++ {
-		traverse(i, n, 0)
+		traverse(i)
 	}
 	return res
 }

@@ -554,7 +554,7 @@ func maxSumBST(root *TreeNode) int {
 	findMaxMinSum = func(root *TreeNode) []int {
 		// base case
 		if root == nil {
-			return []int{1, math.MaxInt32, math.MinInt32, 0} // 这里nil节点最小值初始化为最大整数，最大值初始化为最小整数，方便之处在于下面可以通过min()和max()处理2种情况：1.左右孩子有空节点 2.左右孩子非空
+			return []int{1, math.MaxInt, math.MinInt, 0} // 这里nil节点最小值初始化为最大整数，最大值初始化为最小整数，方便之处在于下面可以通过min()和max()处理2种情况：1.左右孩子有空节点 2.左右孩子非空
 		}
 
 		left := findMaxMinSum(root.Left)
@@ -565,8 +565,8 @@ func maxSumBST(root *TreeNode) int {
 		if left[0] == 1 && right[0] == 1 &&
 			root.Val > left[2] && root.Val < right[1] {
 			res[0] = 1                             // 以 root 为根的二叉树是不是 BST
-			res[1] = min(left[1], root.Val)        // 以 root 为根的这棵 BST 的最小值
-			res[2] = max(right[2], root.Val)       // 以 root 为根的这棵 BST 的最大值
+			res[1] = min(left[1], root.Val)        // 以 root 为根的这棵 BST 的最小值, left可能为空节点，所以和root.Val求min
+			res[2] = max(right[2], root.Val)       // 以 root 为根的这棵 BST 的最大值，right可能为空节点，所以和root.Val求max
 			res[3] = left[3] + right[3] + root.Val // 以 root 为根的这棵 BST 所有节点之和
 			maxSum = max(maxSum, res[3])           // 顺便统计节点之和的最大值
 		} else {

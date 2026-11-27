@@ -183,13 +183,10 @@ func combinationSumII(candidates []int, target int) [][]int {
 	s := 0
 
 	backtrack = func(start int) {
-		if s > target {
-			return
-		} else if s == target {
+		if s == target {
 			res = append(res, append([]int{}, path...))
 			return
 		}
-
 		for i := start; i < len(candidates) && s+candidates[i] <= target; i++ {
 			if i > start && candidates[i-1] == candidates[i] {
 				continue
