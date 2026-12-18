@@ -33,7 +33,7 @@ func maxSubArray(nums []int) int {
 		return memo[i]
 	}
 
-	dp(len(nums) - 1)
+	dp(n-1)
 	return res
 }
 

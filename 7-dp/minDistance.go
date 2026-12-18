@@ -45,7 +45,7 @@ func minDistance(word1 string, word2 string) int {
 		}
 		return memo[i][j]
 	}
-	return dp(len(word1)-1, len(word2)-1)
+	return dp(m-1, n-1)
 }
 
 func minDistance2(word1 string, word2 string) int {
